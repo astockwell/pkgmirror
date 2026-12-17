@@ -272,7 +272,7 @@ func TestCooldown_TimeSourceDefaultIsIngest(t *testing.T) {
 	s := policy.Subject{
 		TenantID: 1,
 		Attrs: map[string]any{
-			"ingest_age_seconds":      int64(30 * 86400), // 30 days local
+			"ingest_age_seconds":      int64(30 * 86400),         // 30 days local
 			"upstream_published_unix": time.Now().Unix() - 86400, // 1 day upstream
 		},
 	}

@@ -28,11 +28,11 @@ func TestIdentity_AuthMatrix(t *testing.T) {
 	memAdmin := map[int64]tenants.Role{1: tenants.RoleTenantAdmin}
 
 	cases := []struct {
-		name           string
-		id             *Identity
-		wantSysAdmin   bool
-		wantCanRead    bool
-		wantCanWrite   bool
+		name         string
+		id           *Identity
+		wantSysAdmin bool
+		wantCanRead  bool
+		wantCanWrite bool
 	}{
 		// --- nil identity ---
 		{

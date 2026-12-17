@@ -176,10 +176,10 @@ func (h *Handler) upsertRule(c *gin.Context) {
 		return
 	}
 	h.emit(c, audit.Event{
-		Action:  "rule_upsert",
-		Reason:  req.Name,
-		RuleID:  id,
-		Extra:   map[string]any{"kind": req.Kind, "action": req.Action},
+		Action: "rule_upsert",
+		Reason: req.Name,
+		RuleID: id,
+		Extra:  map[string]any{"kind": req.Kind, "action": req.Action},
 	})
 	c.JSON(http.StatusOK, gin.H{"id": id})
 }

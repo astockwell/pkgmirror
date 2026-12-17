@@ -12,15 +12,15 @@ import (
 // httpClientConfig holds the knobs the env loader (config.go) plumbs in
 // to NewHTTPClient. Defaults are conservative; ops can tighten them.
 type httpClientConfig struct {
-	allowlist          *Allowlist
-	privateGuard       *PrivateIPGuard
-	allowPlaintext     bool          // permit http:// (default false)
-	connectTimeout     time.Duration // per-connection dial
-	overallTimeout     time.Duration // request total
-	idleConnTimeout    time.Duration
-	maxIdleConns       int
-	maxConnsPerHost    int
-	userAgent          string
+	allowlist       *Allowlist
+	privateGuard    *PrivateIPGuard
+	allowPlaintext  bool          // permit http:// (default false)
+	connectTimeout  time.Duration // per-connection dial
+	overallTimeout  time.Duration // request total
+	idleConnTimeout time.Duration
+	maxIdleConns    int
+	maxConnsPerHost int
+	userAgent       string
 }
 
 // NewHTTPClient builds the package-internal *http.Client used by every

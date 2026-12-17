@@ -291,10 +291,10 @@ func TestRefresh_FiltersDisabledAndSortsBySpecificity(t *testing.T) {
 	ev := &recordingEvaluator{kind: "cooldown"}
 	e := policy.NewChainEngine(ev)
 	e.Refresh([]policy.Rule{
-		{ID: 1, Kind: "cooldown", Enabled: true},                                                 // spec 0
-		{ID: 2, Kind: "cooldown", TenantID: 1, Format: "pypi", Enabled: true},                    // spec 6
+		{ID: 1, Kind: "cooldown", Enabled: true},                                                     // spec 0
+		{ID: 2, Kind: "cooldown", TenantID: 1, Format: "pypi", Enabled: true},                        // spec 6
 		{ID: 3, Kind: "cooldown", TenantID: 1, Format: "pypi", PackageLowerName: "x", Enabled: true}, // spec 14
-		{ID: 4, Kind: "cooldown", Enabled: false},                                                // disabled, dropped
+		{ID: 4, Kind: "cooldown", Enabled: false},                                                    // disabled, dropped
 	})
 
 	subj := policy.Subject{TenantID: 1, Format: "pypi", Package: "x", Version: "1.0.0"}

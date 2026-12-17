@@ -156,12 +156,12 @@ type packageDetailData struct {
 }
 
 type versionRow struct {
-	VersionID    int64
-	Version      string
-	CreatedUnix  int64
-	Quarantined  bool
-	Reason       string
-	License      string
+	VersionID   int64
+	Version     string
+	CreatedUnix int64
+	Quarantined bool
+	Reason      string
+	License     string
 }
 
 // packageDetail shows one package's versions inside a tenant.

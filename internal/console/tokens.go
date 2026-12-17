@@ -158,9 +158,9 @@ func (c *Console) profileChangePassword(gc *gin.Context) {
 // ---- tokens: list ----
 
 type tokensListData struct {
-	Tokens     []tokenRow
-	NewPlain   string // populated on the request just after mint
-	NewName    string
+	Tokens   []tokenRow
+	NewPlain string // populated on the request just after mint
+	NewName  string
 }
 
 type tokenRow struct {

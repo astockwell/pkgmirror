@@ -236,7 +236,10 @@ func BuildReleaseFiles(distribution string, components, architectures []string, 
 func writeHashSection(w io.Writer, label string, indices []PerArchPackagesIndex, pick func(IndexHashes) string) {
 	fmt.Fprintf(w, "%s:\n", label)
 	// Deterministic ordering across (component, arch, filename).
-	rows := make([]struct{ Hash, Path string; Size int64 }, 0, len(indices)*3)
+	rows := make([]struct {
+		Hash, Path string
+		Size       int64
+	}, 0, len(indices)*3)
 	for _, idx := range indices {
 		for _, f := range []struct {
 			name string
@@ -246,7 +249,10 @@ func writeHashSection(w io.Writer, label string, indices []PerArchPackagesIndex,
 			{"Packages.gz", idx.Indices.GzipHash},
 			{"Packages.xz", idx.Indices.XzHash},
 		} {
-			rows = append(rows, struct{ Hash, Path string; Size int64 }{
+			rows = append(rows, struct {
+				Hash, Path string
+				Size       int64
+			}{
 				Hash: pick(f.h),
 				Path: PackagesPathInRelease(idx.Component, idx.Architecture, f.name),
 				Size: f.h.Size,

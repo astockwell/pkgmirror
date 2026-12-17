@@ -127,12 +127,12 @@ type PackageDependency struct {
 
 // RegistrationLeafResponse — https://docs.microsoft.com/en-us/nuget/api/registration-base-url-resource#registration-leaf
 type RegistrationLeafResponse struct {
-	RegistrationLeafURL  string `json:"@id"`
+	RegistrationLeafURL  string   `json:"@id"`
 	Type                 []string `json:"@type"`
-	Listed               bool   `json:"listed"`
-	PackageContentURL    string `json:"packageContent"`
-	Published            string `json:"published"`
-	RegistrationIndexURL string `json:"registration"`
+	Listed               bool     `json:"listed"`
+	PackageContentURL    string   `json:"packageContent"`
+	Published            string   `json:"published"`
+	RegistrationIndexURL string   `json:"registration"`
 }
 
 // PackageVersionsResponse — https://docs.microsoft.com/en-us/nuget/api/package-base-address-resource#response

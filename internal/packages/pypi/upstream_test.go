@@ -42,18 +42,18 @@ import (
 //   - the upstream.Fetcher pointed at the fake, with the fake's host
 //     allowlisted and the private-IP guard disabled
 type upstreamFixture struct {
-	pkgmirror      *httptest.Server
-	fakePypi       *httptest.Server
-	adminToken     string
-	tenantName     string
-	tenantID       int64
-	models         *models.Store
-	indexHits      *int32
-	blobHits       *int32
-	warehouseHits  *int32
-	wheelBody      []byte
-	wheelSha256    string
-	warehouseUnix  int64 // upload_time we advertise from Warehouse stub
+	pkgmirror     *httptest.Server
+	fakePypi      *httptest.Server
+	adminToken    string
+	tenantName    string
+	tenantID      int64
+	models        *models.Store
+	indexHits     *int32
+	blobHits      *int32
+	warehouseHits *int32
+	wheelBody     []byte
+	wheelSha256   string
+	warehouseUnix int64 // upload_time we advertise from Warehouse stub
 }
 
 func newUpstreamFixture(t *testing.T) *upstreamFixture {
@@ -346,12 +346,12 @@ func TestPullThrough_OffMeansNoUpstream(t *testing.T) {
 // with the EARLIEST upload_time from the urls[] array.
 //
 // Sequence:
-//   1. pip-style download to trigger pull-through ingest
-//   2. ingest path calls h.stampUpstreamPublished -> Warehouse fetch
-//   3. Warehouse stub returns two urls[] entries (May 1 + May 5);
-//      adapter picks min = May 1 = 1714521600
-//   4. assert: warehouse stub got 1 hit; version row's
-//      upstream_published_unix == 1714521600
+//  1. pip-style download to trigger pull-through ingest
+//  2. ingest path calls h.stampUpstreamPublished -> Warehouse fetch
+//  3. Warehouse stub returns two urls[] entries (May 1 + May 5);
+//     adapter picks min = May 1 = 1714521600
+//  4. assert: warehouse stub got 1 hit; version row's
+//     upstream_published_unix == 1714521600
 func TestPullThrough_WarehouseStampsUpstreamPublished(t *testing.T) {
 	f := newUpstreamFixture(t)
 	base := "/api/packages/" + f.tenantName + "/pypi"

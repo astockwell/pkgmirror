@@ -48,7 +48,7 @@ const (
 // Identity describes the resolved caller for a request.
 type Identity struct {
 	User        *users.User
-	Token       *tokens.Token         // non-nil iff Kind == CredentialToken
+	Token       *tokens.Token          // non-nil iff Kind == CredentialToken
 	Memberships map[int64]tenants.Role // tenant ID -> role
 	Kind        CredentialKind         // how this identity was established
 }

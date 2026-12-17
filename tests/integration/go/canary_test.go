@@ -67,9 +67,9 @@ func newGoClient(ctx context.Context, t *testing.T, s *harness.Stack) *harness.C
 		Image:   goClientImage,
 		WorkDir: "/work",
 		Env: map[string]string{
-			"GOPROXY":     proxyURL(s) + ",direct",
-			"GOSUMDB":     "off",
-			"GOFLAGS":     "-mod=mod",
+			"GOPROXY": proxyURL(s) + ",direct",
+			"GOSUMDB": "off",
+			"GOFLAGS": "-mod=mod",
 			// GOMODCACHE under /work so we can verify cache hits by
 			// re-creating the cache between invocations.
 			"GOMODCACHE":  "/work/gomodcache",

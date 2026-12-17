@@ -52,22 +52,22 @@ import (
 // (the test asserts the policy gating + protocol responses, not zip
 // internals — those are covered by the existing TestGoProxyEndToEnd).
 type upstreamFixture struct {
-	pkgmirror       *httptest.Server
-	fakeProxy       *httptest.Server
-	adminToken      string
-	tenantName      string
-	tenantID        int64
-	models          *models.Store
-	module          string
-	staleVersion    string
-	staleUnix       int64
-	freshVersion    string
-	freshUnix       int64
-	listHits        *int32
-	infoHits        *int32
-	modHits         *int32
-	zipHits         *int32
-	latestHits      *int32
+	pkgmirror    *httptest.Server
+	fakeProxy    *httptest.Server
+	adminToken   string
+	tenantName   string
+	tenantID     int64
+	models       *models.Store
+	module       string
+	staleVersion string
+	staleUnix    int64
+	freshVersion string
+	freshUnix    int64
+	listHits     *int32
+	infoHits     *int32
+	modHits      *int32
+	zipHits      *int32
+	latestHits   *int32
 }
 
 // newUpstreamFixture spins up the stack with a cooldown rule installed

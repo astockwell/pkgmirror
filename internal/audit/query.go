@@ -91,11 +91,11 @@ func ListEvents(ctx context.Context, db *sql.DB, q Query) ([]Event, error) {
 	var out []Event
 	for rows.Next() {
 		var (
-			ev                                                  Event
-			userID, tokenID, tenantID, ruleID                   sql.NullInt64
-			requestID, remote, ua                               sql.NullString
-			format, pkg, version, filename, decision, reason    sql.NullString
-			extra                                               sql.NullString
+			ev                                               Event
+			userID, tokenID, tenantID, ruleID                sql.NullInt64
+			requestID, remote, ua                            sql.NullString
+			format, pkg, version, filename, decision, reason sql.NullString
+			extra                                            sql.NullString
 		)
 		if err := rows.Scan(
 			&ev.CreatedUnix, &userID, &tokenID, &requestID,

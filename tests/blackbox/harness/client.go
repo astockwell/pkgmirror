@@ -138,7 +138,7 @@ func (c *Client) CopyFileFrom(ctx context.Context, containerPath string) ([]byte
 
 // shellJoin quotes args for safe interpolation into `sh -c`. Each arg is
 // single-quoted; embedded single quotes are escaped via the standard
-// '\'' dance.
+// '\” dance.
 func shellJoin(args []string) string {
 	var b bytes.Buffer
 	for i, a := range args {

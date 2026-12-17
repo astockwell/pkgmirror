@@ -240,7 +240,7 @@ func TestMetadataCache_TTLExpiry(t *testing.T) {
 }
 
 func TestMetadataCache_LRUEviction(t *testing.T) {
-	c := newMetadataCache(20) // tiny budget
+	c := newMetadataCache(20)                                          // tiny budget
 	c.put("a", []byte("0123456789"), "", "", time.Time{}, time.Minute) // 10 bytes
 	c.put("b", []byte("0123456789"), "", "", time.Time{}, time.Minute) // 10 bytes, fits
 	c.put("c", []byte("0123456789"), "", "", time.Time{}, time.Minute) // evicts a
@@ -712,12 +712,12 @@ func TestFetcher_NotModifiedRevalidates(t *testing.T) {
 	time.Sleep(5 * time.Millisecond) // expire
 
 	res2, err := f.Fetch(context.Background(), Request{
-		TenantID:        1,
-		Format:          "pypi",
-		Kind:            KindMetadata,
-		UpstreamPath:    "/idx",
-		CanonicalKey:    "k-revalidate",
-		IfNoneMatch:     `"v1"`,
+		TenantID:     1,
+		Format:       "pypi",
+		Kind:         KindMetadata,
+		UpstreamPath: "/idx",
+		CanonicalKey: "k-revalidate",
+		IfNoneMatch:  `"v1"`,
 	})
 	if err != nil {
 		t.Fatalf("revalidate: %v", err)

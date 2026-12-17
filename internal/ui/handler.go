@@ -84,8 +84,8 @@ func (h *Handler) index(c *gin.Context) {
 	sort.Slice(rows, func(i, j int) bool { return rows[i].Name < rows[j].Name })
 
 	c.HTML(http.StatusOK, "index.html", gin.H{
-		"Title":   "pkgmirror — tenants",
-		"Tenants": rows,
+		"Title":    "pkgmirror — tenants",
+		"Tenants":  rows,
 		"IsAuthed": id != nil,
 	})
 }

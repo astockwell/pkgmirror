@@ -72,9 +72,9 @@ end
 			"BUNDLE_DISABLE_VERSION_CHECK": "1",
 		},
 		Files: map[string]string{
-			"/root/.gem/credentials":              creds,
-			"/work/fixture_pkg.gemspec":           gemspec,
-			"/work/lib/fixture_pkg.rb":            libRb,
+			"/root/.gem/credentials":    creds,
+			"/work/fixture_pkg.gemspec": gemspec,
+			"/work/lib/fixture_pkg.rb":  libRb,
 		},
 	})
 
@@ -141,9 +141,9 @@ end
 		Image:   "ruby:3.3-slim",
 		WorkDir: "/work",
 		Files: map[string]string{
-			"/root/.gem/credentials":  creds,
-			"/work/idxpkg.gemspec":    gemspec,
-			"/work/lib/idxpkg.rb":     libRb,
+			"/root/.gem/credentials": creds,
+			"/work/idxpkg.gemspec":   gemspec,
+			"/work/lib/idxpkg.rb":    libRb,
 		},
 	})
 	client.MustExec(t, "chmod", "600", "/root/.gem/credentials")

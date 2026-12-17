@@ -80,22 +80,22 @@ func DefaultConfig() Config {
 //
 // Env vars consumed:
 //
-//   PKGMIRROR_UPSTREAM_DEFAULT_MODE
-//       'off' | 'cache_and_serve' | 'cache_only' (case-insensitive)
-//   PKGMIRROR_UPSTREAM_ALLOWED_HOSTS
-//       comma-separated extra hostnames added to the compiled-in
-//       allowlist
-//   PKGMIRROR_UPSTREAM_ALLOW_PRIVATE_IPS
-//       'true' to permit RFC1918/loopback/link-local targets
-//   PKGMIRROR_UPSTREAM_ALLOW_PLAINTEXT
-//       'true' to permit http://
-//   PKGMIRROR_UPSTREAM_FETCH_TIMEOUT          (e.g. '30s', '2m')
-//   PKGMIRROR_UPSTREAM_CONNECT_TIMEOUT        (e.g. '5s')
-//   PKGMIRROR_UPSTREAM_MAX_BYTES_PER_FETCH    (decimal bytes)
-//   PKGMIRROR_UPSTREAM_FETCH_RPM_PER_TENANT   (positive int)
-//   PKGMIRROR_UPSTREAM_USER_AGENT
-//   PKGMIRROR_UPSTREAM_METADATA_CACHE_MAX_BYTES
-//   PKGMIRROR_UPSTREAM_DEFAULT_METADATA_TTL   (duration)
+//	PKGMIRROR_UPSTREAM_DEFAULT_MODE
+//	    'off' | 'cache_and_serve' | 'cache_only' (case-insensitive)
+//	PKGMIRROR_UPSTREAM_ALLOWED_HOSTS
+//	    comma-separated extra hostnames added to the compiled-in
+//	    allowlist
+//	PKGMIRROR_UPSTREAM_ALLOW_PRIVATE_IPS
+//	    'true' to permit RFC1918/loopback/link-local targets
+//	PKGMIRROR_UPSTREAM_ALLOW_PLAINTEXT
+//	    'true' to permit http://
+//	PKGMIRROR_UPSTREAM_FETCH_TIMEOUT          (e.g. '30s', '2m')
+//	PKGMIRROR_UPSTREAM_CONNECT_TIMEOUT        (e.g. '5s')
+//	PKGMIRROR_UPSTREAM_MAX_BYTES_PER_FETCH    (decimal bytes)
+//	PKGMIRROR_UPSTREAM_FETCH_RPM_PER_TENANT   (positive int)
+//	PKGMIRROR_UPSTREAM_USER_AGENT
+//	PKGMIRROR_UPSTREAM_METADATA_CACHE_MAX_BYTES
+//	PKGMIRROR_UPSTREAM_DEFAULT_METADATA_TTL   (duration)
 func LoadConfigFromEnv() Config {
 	cfg := DefaultConfig()
 

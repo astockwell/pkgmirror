@@ -36,7 +36,7 @@ func TestLicense_NoRulesIsAllow(t *testing.T) {
 
 func TestLicense_OnAllowlistIsAllow(t *testing.T) {
 	rule := policy.Rule{
-		ID:         1, Kind: Kind, Action: "deny", Enabled: true,
+		ID: 1, Kind: Kind, Action: "deny", Enabled: true,
 		ConfigJSON: ruleConfig(t, Config{Allow: []string{"MIT", "Apache-2.0"}}),
 	}
 	r := New().Evaluate(context.Background(), subjLicense("MIT"), policy.ActionIngest, []policy.Rule{rule})
@@ -88,10 +88,10 @@ func TestLicense_OnUnknown(t *testing.T) {
 		mode string
 		want policy.Decision
 	}{
-		{"", policy.Warn},      // default
+		{"", policy.Warn}, // default
 		{"warn", policy.Warn},
 		{"allow", policy.Allow},
-		{"deny", policy.Deny},  // rule.Action="deny" → Deny
+		{"deny", policy.Deny}, // rule.Action="deny" → Deny
 	}
 	for _, c := range cases {
 		t.Run(c.mode, func(t *testing.T) {

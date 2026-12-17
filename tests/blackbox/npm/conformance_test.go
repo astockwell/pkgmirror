@@ -181,7 +181,7 @@ func TestNpmConformance_Install(t *testing.T) {
 			"npm_config_progress": "false",
 		},
 		Files: map[string]string{
-			"/root/.npmrc":      npmrc,
+			"/root/.npmrc":       npmrc,
 			"/work/package.json": consumerPkgJSON,
 		},
 	})
@@ -233,7 +233,7 @@ func TestNpmConformance_Scoped(t *testing.T) {
 			"npm_config_progress": "false",
 		},
 		Files: map[string]string{
-			"/root/.npmrc":      npmrc,
+			"/root/.npmrc":       npmrc,
 			"/work/package.json": `{"name":"consumer","version":"0.0.0","private":true}`,
 		},
 	})
