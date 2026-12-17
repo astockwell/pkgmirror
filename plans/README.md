@@ -11,7 +11,9 @@ documentation of features that **already exist**.
 
 ## In-flight
 
-_(none right now — submit one as `plans/<name>.md`)_
+| Plan | What it covers |
+| --- | --- |
+| [feeds-replace-tenants.md](feeds-replace-tenants.md) | Drop multi-tenancy: one organization, many single-format feeds; feed groups; per-feed upstreams; npm-style package ownership and visibility within a feed. Includes the 2026-12-17 scoping Q&A. |
 
 ## Brainstorms / backlogs
 
