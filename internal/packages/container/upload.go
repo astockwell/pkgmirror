@@ -55,8 +55,8 @@ var (
 // Prefixes used by orphan-scanners. Anything matching is a known
 // pkgmirror staging file; non-matching files are left alone.
 const (
-	ociUploadPrefix      = "pkgmirror-oci-upload-"
-	hashedBufferPrefix   = "pkgmirror-upload-"
+	ociUploadPrefix    = "pkgmirror-oci-upload-"
+	hashedBufferPrefix = "pkgmirror-upload-"
 )
 
 // ErrNoSuchUpload is returned for PATCH/PUT against an unknown upload UUID.

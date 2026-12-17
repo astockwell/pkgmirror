@@ -144,14 +144,14 @@ func (s *Service) NewHashedBuffer(r io.Reader) (*HashedBuffer, error) {
 
 // CreationInfo carries everything needed to ingest a single uploaded file.
 type CreationInfo struct {
-	TenantID            int64
-	PackageType         models.Type
-	PackageName         string
+	TenantID    int64
+	PackageType models.Type
+	PackageName string
 	// PackageLookupName, if non-empty, is the canonical lookup key for the
 	// package — e.g. PyPI's PEP 503-normalized name. Empty means "use
 	// strings.ToLower(PackageName)".
-	PackageLookupName string
-	Version           string
+	PackageLookupName   string
+	Version             string
 	VersionProperties   map[string]string
 	VersionMetadataJSON string
 	Filename            string

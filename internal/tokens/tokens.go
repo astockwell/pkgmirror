@@ -50,15 +50,15 @@ const randomLen = 32
 // Token is a database row representing a stored token's metadata. The
 // plaintext value is never present in this struct after creation.
 type Token struct {
-	ID            int64
-	UserID        int64
-	Name          string
-	Hash          string
-	Scopes        []Scope
-	TenantScope   sql.NullInt64 // NULL = use the user's tenant memberships
-	CreatedUnix   int64
-	LastUsedUnix  int64
-	ExpiresUnix   int64
+	ID           int64
+	UserID       int64
+	Name         string
+	Hash         string
+	Scopes       []Scope
+	TenantScope  sql.NullInt64 // NULL = use the user's tenant memberships
+	CreatedUnix  int64
+	LastUsedUnix int64
+	ExpiresUnix  int64
 }
 
 // Sentinel errors.

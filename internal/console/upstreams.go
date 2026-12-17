@@ -29,15 +29,15 @@ type upstreamsPageData struct {
 }
 
 type upstreamRow struct {
-	Format            string
-	Mode              string
-	UpstreamURL       string
-	MetadataTTLSec    int64
-	DefaultURL        string
-	DefaultHosts      []string
-	HasOverride       bool
-	AdapterShipped    bool // false until the per-format PR lands
-	UpdatedUnix       int64
+	Format         string
+	Mode           string
+	UpstreamURL    string
+	MetadataTTLSec int64
+	DefaultURL     string
+	DefaultHosts   []string
+	HasOverride    bool
+	AdapterShipped bool // false until the per-format PR lands
+	UpdatedUnix    int64
 }
 
 // tenantUpstreams renders the read+edit page for tenant_upstreams. One

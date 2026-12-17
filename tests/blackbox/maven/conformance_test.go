@@ -99,8 +99,8 @@ func TestMavenConformance_DeployAndResolve(t *testing.T) {
 			"MAVEN_OPTS": "-Dmaven.repo.local=/work/.m2/repository",
 		},
 		Files: map[string]string{
-			"/work/pom.xml":              fixturePom,
-			"/work/settings.xml":         settingsXML(registry, stack.AdminToken),
+			"/work/pom.xml":      fixturePom,
+			"/work/settings.xml": settingsXML(registry, stack.AdminToken),
 		},
 	})
 

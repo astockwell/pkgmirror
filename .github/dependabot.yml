@@ -1,0 +1,20 @@
+# Weekly dependency updates. Minor + patch bumps are grouped into one PR
+# per ecosystem; major bumps arrive separately (and need a human review
+# per .github/copilot-instructions.md).
+version: 2
+updates:
+  - package-ecosystem: gomod
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      go-minor-and-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]

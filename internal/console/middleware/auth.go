@@ -143,7 +143,9 @@ func PopReturnTo(c *gin.Context) string {
 
 // RequireAuth gates a route to require any authenticated identity.
 // password-mode: redirect (303) to /console/login with return_to
-//   stashed in the session.
+//
+//	stashed in the session.
+//
 // proxy-header mode: render a 401 page suggesting upstream-proxy misconfig.
 func (m *Middleware) RequireAuth() gin.HandlerFunc {
 	return func(c *gin.Context) {

@@ -495,4 +495,3 @@ func policyReason(r policy.Result) string {
 	}
 	return r.Reason
 }
-

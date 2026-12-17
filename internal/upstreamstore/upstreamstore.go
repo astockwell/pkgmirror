@@ -96,4 +96,3 @@ func (s *SQL) Delete(ctx context.Context, tenantID int64, format string) error {
 		tenantID, format)
 	return err
 }
-

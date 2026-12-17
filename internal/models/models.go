@@ -553,15 +553,15 @@ func (s *Store) UpdateVersionMetadata(ctx context.Context, versionID int64, meta
 // QuarantinedView is a denormalized row joining packages + versions used
 // by the admin quarantine listing.
 type QuarantinedView struct {
-	VersionID    int64
-	PackageID    int64
-	TenantID     int64
-	Type         Type
-	PackageName  string
-	Version      string
-	CreatedUnix  int64
-	Reason       string
-	RuleID       int64
+	VersionID   int64
+	PackageID   int64
+	TenantID    int64
+	Type        Type
+	PackageName string
+	Version     string
+	CreatedUnix int64
+	Reason      string
+	RuleID      int64
 }
 
 // ListQuarantined returns every quarantined version, optionally scoped

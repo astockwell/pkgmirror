@@ -22,9 +22,9 @@ import (
 func fixtureConfig(t *testing.T) console.Config {
 	t.Helper()
 	cfg := console.Config{
-		Enabled:    true,
-		AuthMode:   "password",
-		SessionTTL: 0, // Config.Validate fills the default
+		Enabled:         true,
+		AuthMode:        "password",
+		SessionTTL:      0, // Config.Validate fills the default
 		DarkModeDefault: "auto",
 	}
 	cfg.Session.AuthKey = mustHex(t, strings.Repeat("ab", 64)) // 64 bytes
@@ -285,11 +285,11 @@ func TestDevDir_LoadsTemplatesFromDisk(t *testing.T) {
 
 func minimalDevTemplates() map[string]string {
 	return map[string]string{
-		"layouts/base.tmpl": `{{ define "layouts/base" }}<html><body>{{ tmpl .Page .Body }}</body></html>{{ end }}`,
-		"partials/sidebar.tmpl": `{{ define "partials/sidebar" }}{{ end }}`,
-		"partials/flash.tmpl":   `{{ define "partials/flash" }}{{ end }}`,
+		"layouts/base.tmpl":        `{{ define "layouts/base" }}<html><body>{{ tmpl .Page .Body }}</body></html>{{ end }}`,
+		"partials/sidebar.tmpl":    `{{ define "partials/sidebar" }}{{ end }}`,
+		"partials/flash.tmpl":      `{{ define "partials/flash" }}{{ end }}`,
 		"partials/breadcrumb.tmpl": `{{ define "partials/breadcrumb" }}{{ end }}`,
-		"pages/_ping.tmpl":      `{{ define "pages/_ping" }}DEV-DIR PING{{ end }}`,
+		"pages/_ping.tmpl":         `{{ define "pages/_ping" }}DEV-DIR PING{{ end }}`,
 	}
 }
 

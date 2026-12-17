@@ -183,16 +183,16 @@ func (a *Allowlist) Hosts() []string {
 // PKGMIRROR_UPSTREAM_ALLOW_PRIVATE_IPS=true for intermediate-mirror
 // deployments.
 var privateRanges = []string{
-	"127.0.0.0/8",     // loopback v4
-	"10.0.0.0/8",      // RFC1918
-	"172.16.0.0/12",   // RFC1918
-	"192.168.0.0/16",  // RFC1918
-	"169.254.0.0/16",  // link-local v4
-	"::1/128",         // loopback v6
-	"fc00::/7",        // unique-local v6
-	"fe80::/10",       // link-local v6
-	"0.0.0.0/8",       // unspecified
-	"100.64.0.0/10",   // CGN
+	"127.0.0.0/8",    // loopback v4
+	"10.0.0.0/8",     // RFC1918
+	"172.16.0.0/12",  // RFC1918
+	"192.168.0.0/16", // RFC1918
+	"169.254.0.0/16", // link-local v4
+	"::1/128",        // loopback v6
+	"fc00::/7",       // unique-local v6
+	"fe80::/10",      // link-local v6
+	"0.0.0.0/8",      // unspecified
+	"100.64.0.0/10",  // CGN
 }
 
 // PrivateIPGuard checks whether an IP is in a private range. Used by

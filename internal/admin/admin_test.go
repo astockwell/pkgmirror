@@ -165,11 +165,11 @@ func TestAdmin_RequiresSystemAdmin(t *testing.T) {
 func TestAdmin_RuleCRUD(t *testing.T) {
 	f := newFixture(t)
 	body, _ := json.Marshal(map[string]any{
-		"name":     "global-cd",
-		"kind":     "cooldown",
-		"action":   "quarantine",
-		"config":   map[string]any{"min_age_days": 7},
-		"enabled":  true,
+		"name":    "global-cd",
+		"kind":    "cooldown",
+		"action":  "quarantine",
+		"config":  map[string]any{"min_age_days": 7},
+		"enabled": true,
 	})
 	resp, out := f.do(t, http.MethodPost, "/admin/rules", body, f.adminToken)
 	if resp.StatusCode != http.StatusOK {

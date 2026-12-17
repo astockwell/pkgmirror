@@ -25,6 +25,13 @@ CROSS_PLATFORMS := \
 	darwin/amd64 \
 	darwin/arm64
 
+# Pinned govulncheck version for `make vulncheck` (run via `go run`, so
+# nothing needs installing). Bump deliberately.
+GOVULNCHECK_VERSION ?= v1.11.0
+
+# Build tags whose files `go vet ./...` would otherwise skip.
+VET_TAGS ?= blackbox,integration
+
 # Black-box test timeout. Big enough for image pulls on a cold cache;
 # override on the command line if you're iterating: `make test-blackbox BB_TIMEOUT=2m`.
 BB_TIMEOUT ?= 15m
@@ -176,12 +183,17 @@ test-all: test test-blackbox ## Run unit + grey-box + black-box.
 
 # ---- Lint / format -----------------------------------------------------------
 
-.PHONY: lint vet fmt fmt-check tidy verify check-package-dupes fix-package-dupes install-hooks
+.PHONY: check lint vet fmt fmt-check tidy tidy-check verify vulncheck check-package-dupes fix-package-dupes install-hooks
 
-vet: check-package-dupes ## Run go vet across all packages.
-	$(GO) vet ./...
+check: check-package-dupes fmt-check tidy-check verify vet ## Fast static checks CI runs on every push (no docker, no network beyond modules).
+
+vet: check-package-dupes ## Run go vet across all packages, including blackbox/integration-tagged files.
+	$(GO) vet -tags=$(VET_TAGS) ./...
 
 lint: vet ## Alias for vet; reserved for richer linters later.
+
+vulncheck: ## Scan for known vulnerabilities in code paths pkgmirror calls (needs vuln.go.dev).
+	$(GO) run golang.org/x/vuln/cmd/govulncheck@$(GOVULNCHECK_VERSION) ./...
 
 fmt: ## Format every Go file with gofmt -s -w.
 	gofmt -s -w .
@@ -208,6 +220,9 @@ install-hooks: ## Symlink .githooks into .git/hooks so pre-commit runs locally.
 
 tidy: ## go mod tidy.
 	$(GO) mod tidy
+
+tidy-check: ## Fail if go.mod / go.sum are not tidy (prints the diff; changes nothing).
+	$(GO) mod tidy -diff
 
 verify: ## go mod verify — checks dependency module hashes against go.sum.
 	$(GO) mod verify

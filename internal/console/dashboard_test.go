@@ -41,7 +41,7 @@ func TestDashboard_RendersForSignedInAdmin(t *testing.T) {
 	// Spot-check rendered fragments.
 	for _, want := range []string{
 		"<h1>Dashboard</h1>",
-		"alice",  // signed-in name in subtitle
+		"alice", // signed-in name in subtitle
 		"Tenants",
 		"Packages",
 		"Versions",

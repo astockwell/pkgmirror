@@ -17,9 +17,9 @@ func TestDecisionOrdering(t *testing.T) {
 
 func TestResultHelpers(t *testing.T) {
 	cases := []struct {
-		decision        Decision
-		wantAllowed     bool
-		wantBlocked     bool
+		decision    Decision
+		wantAllowed bool
+		wantBlocked bool
 	}{
 		{Allow, true, false},
 		{Warn, false, false},

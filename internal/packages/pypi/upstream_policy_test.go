@@ -195,10 +195,10 @@ func newPolicyFixture(t *testing.T, ruleConfig cooldown.Config, ruleAction strin
 	// the mux. Same pattern as upstream_test.go's newUpstreamFixture.
 	realMux := http.NewServeMux()
 	for path, h := range map[string]http.HandlerFunc{
-		"/simple/requests/":                            mux.ServeHTTP,
+		"/simple/requests/":                           mux.ServeHTTP,
 		"/pypi/requests/" + freshVersion + "/json":    mux.ServeHTTP,
 		"/pypi/requests/" + staleVersion + "/json":    mux.ServeHTTP,
-		"/pypi/requests/json":                          mux.ServeHTTP,
+		"/pypi/requests/json":                         mux.ServeHTTP,
 		"/packages/requests-" + freshVersion + ".whl": mux.ServeHTTP,
 		"/packages/requests-" + staleVersion + ".whl": mux.ServeHTTP,
 	} {

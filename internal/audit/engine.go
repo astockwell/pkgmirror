@@ -18,10 +18,10 @@ type TenantAuditQuerier interface {
 // WrapEngine returns a policy.Engine that delegates to inner and emits
 // one audit event per Evaluate call, with this default filter:
 //
-//	- ActionIngest:           always logged (success or failure).
-//	- ActionRead, non-Allow:  always logged.
-//	- ActionRead, Allow:      logged only when the tenant opts in via
-//	                          tenants.audit_reads = 1.
+//   - ActionIngest:           always logged (success or failure).
+//   - ActionRead, non-Allow:  always logged.
+//   - ActionRead, Allow:      logged only when the tenant opts in via
+//     tenants.audit_reads = 1.
 //
 // The audit write is non-blocking — overflow is dropped and visible via
 // logger.Drops().

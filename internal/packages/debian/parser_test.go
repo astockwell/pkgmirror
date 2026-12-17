@@ -27,7 +27,7 @@ import (
 	"io"
 	"testing"
 
-	"github.com/blakesmith/ar"
+	"github.com/astockwell/pkgmirror/internal/ar"
 	"github.com/klauspost/compress/zstd"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

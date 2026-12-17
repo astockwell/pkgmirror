@@ -29,7 +29,7 @@ import (
 
 	"github.com/ProtonMail/go-crypto/openpgp"
 	"github.com/ProtonMail/go-crypto/openpgp/clearsign"
-	"github.com/blakesmith/ar"
+	"github.com/astockwell/pkgmirror/internal/ar"
 	"github.com/gin-gonic/gin"
 )
 

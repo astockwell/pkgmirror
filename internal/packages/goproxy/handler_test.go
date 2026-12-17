@@ -36,9 +36,9 @@ import (
 )
 
 type testFixture struct {
-	ts          *httptest.Server
-	adminToken  string
-	tenantName  string
+	ts         *httptest.Server
+	adminToken string
+	tenantName string
 }
 
 // buildModuleZip produces a minimal Go module zip per the Go module zip

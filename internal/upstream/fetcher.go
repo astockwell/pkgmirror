@@ -268,10 +268,10 @@ func isTimeoutErr(err error) bool {
 // cappedReadCloser wraps a ReadCloser with a hard byte cap. Read
 // returns ErrUpstreamTooLarge when the cap is exceeded.
 type cappedReadCloser struct {
-	rc       io.ReadCloser
-	max      int64
-	read     int64
-	tripped  bool
+	rc      io.ReadCloser
+	max     int64
+	read    int64
+	tripped bool
 }
 
 func newCappedReadCloser(rc io.ReadCloser, max int64) io.ReadCloser {

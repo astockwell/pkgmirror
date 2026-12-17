@@ -21,12 +21,12 @@ type ConfigStore interface {
 // migration v5). Fields are pointers/strings so the resolver can tell
 // "row absent" from "row with NULL column".
 type PersistedConfig struct {
-	Mode             string         // 'off' | 'cache_and_serve' | 'cache_only'
-	UpstreamURL      sql.NullString // NULL = use default
-	MetadataTTLSec   int64
-	AuthKind         sql.NullString
-	AuthCredential   sql.NullString // encrypted; not used until PR Q
-	UpdatedUnix      int64
+	Mode           string         // 'off' | 'cache_and_serve' | 'cache_only'
+	UpstreamURL    sql.NullString // NULL = use default
+	MetadataTTLSec int64
+	AuthKind       sql.NullString
+	AuthCredential sql.NullString // encrypted; not used until PR Q
+	UpdatedUnix    int64
 }
 
 // resolveConfig is the shared resolution logic used by Fetch and by

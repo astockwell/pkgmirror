@@ -11,13 +11,13 @@ import (
 
 // dashboardData drives pages/dashboard.tmpl.
 type dashboardData struct {
-	TotalTenants   int
-	TotalPackages  int
-	TotalVersions  int
-	YourTenants    int
-	RecentIngests  []dashboardIngest
-	Decisions24h   []dashboardDecision
-	WindowHours    int
+	TotalTenants  int
+	TotalPackages int
+	TotalVersions int
+	YourTenants   int
+	RecentIngests []dashboardIngest
+	Decisions24h  []dashboardDecision
+	WindowHours   int
 }
 
 type dashboardIngest struct {
