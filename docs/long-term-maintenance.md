@@ -50,8 +50,10 @@ implementation is silently wrong until a client breaks.
 - Subscribe a maintainer to release announcements for the most
   active specs (OCI Distribution, Go modules, dotnet SDK majors).
 - Track NIST CVE / GitHub Security Advisories for the parser libs
-  we depend on (`go-rpmutils`, `blakesmith/ar`, `ulikunitz/xz`,
-  `ProtonMail/go-crypto`).
+  we depend on (`go-rpmutils`, `ulikunitz/xz`, `ProtonMail/go-crypto`).
+  Known Go advisories in code paths we call are caught automatically
+  by `make vulncheck` (CI: `.github/workflows/vulncheck.yml`, also
+  weekly).
 
 ### What we *cannot* easily automate
 
@@ -216,7 +218,7 @@ for the ride. Both rot in two directions:
 | `github.com/gin-gonic/gin` | every handler | HTTP router; behavior change ripples |
 | `modernc.org/sqlite` | every test, every prod read | Pure-Go SQLite; the WAL race we hit was here |
 | `github.com/sassoftware/go-rpmutils` | RPM parser | Binary RPM header format |
-| `github.com/blakesmith/ar` + `ulikunitz/xz` + `klauspost/compress/zstd` | Debian parser | `.deb` decompression |
+| `ulikunitz/xz` + `klauspost/compress/zstd` (plus in-repo `internal/ar`) | Debian parser | `.deb` decompression |
 | `github.com/ProtonMail/go-crypto` | Debian + RPM signing | OpenPGP signing; the maintained successor to `golang.org/x/crypto/openpgp` |
 | `github.com/hashicorp/go-version` | NuGet + others | SemVer normalization |
 | `github.com/testcontainers/testcontainers-go` | every blackbox | Docker orchestration |

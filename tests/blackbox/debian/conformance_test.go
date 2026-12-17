@@ -29,7 +29,7 @@ import (
 
 	"github.com/astockwell/pkgmirror/tests/blackbox/harness"
 
-	"github.com/blakesmith/ar"
+	"github.com/astockwell/pkgmirror/internal/ar"
 )
 
 // repoBase returns the per-tenant Debian repo root that goes in

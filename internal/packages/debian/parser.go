@@ -31,7 +31,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/blakesmith/ar"
+	"github.com/astockwell/pkgmirror/internal/ar"
 	"github.com/klauspost/compress/zstd"
 	"github.com/ulikunitz/xz"
 )
