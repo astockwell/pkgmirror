@@ -1,0 +1,33 @@
+name: Vulnerability scan
+
+# govulncheck reports known vulnerabilities only in code paths pkgmirror
+# actually calls. Runs on every change, and weekly because new advisories
+# are published against code that hasn't changed.
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+  schedule:
+    - cron: "17 6 * * 1" # Mondays 06:17 UTC
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  govulncheck:
+    name: govulncheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # "1.26" resolves to the newest 1.26.x patch, so standard-library
+      # fixes are picked up automatically.
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.26"
+          cache: true
+
+      - name: make vulncheck
+        run: make vulncheck

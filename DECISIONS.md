@@ -5,6 +5,36 @@ Each entry: date, decision, rationale, and (when relevant) what I'd revisit late
 
 ---
 
+## 2026-12-17 — Replace `blakesmith/ar` with in-repo `internal/ar`; CI static checks + govulncheck
+
+**Decision:** Read and write `.deb` ar archives with a small in-repo
+package, [`internal/ar`](internal/ar/ar.go), instead of
+`github.com/blakesmith/ar`. Same API subset, so call sites only
+changed their import.
+
+**Why:** `blakesmith/ar` panics on a member header with a negative
+size (GO-2026-6905 / GHSA-8r27-mm5g-38ww), reachable from
+`debian.ParsePackage` on any uploaded or pulled-through `.deb`. The
+version we used was a 2019 pseudo-version, no fixed release exists,
+and govulncheck cannot suppress a single finding. The ar format is
+small (8-byte global header, 60-byte ASCII member headers, even
+padding), so owning ~200 lines with strict header validation is
+cheaper than a fork. This reverses the library-reuse posture noted
+in the 2026-05 RPM entry for this one dependency only.
+
+**Also:** CI now runs `make check` (duplicate `package` lines, gofmt,
+`go mod tidy -diff`, `go mod verify`, `go vet` with the blackbox and
+integration build tags), `make build-all`, and `make vulncheck`
+(pinned govulncheck, on every change and weekly), with Dependabot for
+Go modules and GitHub Actions. The vulnerable `x/net`, `circl`,
+`quic-go` and `klauspost/compress` versions were bumped to fixed
+minor/patch releases in the same change.
+
+**Revisit when:** `.deb` parsing needs GNU/BSD extended-name tables
+(debs don't use them), or a maintained ar library appears.
+
+---
+
 ## 2026-05-28 — CRAN format (twelfth format landed)
 
 **Decision:** Implement Forgejo's CRAN registry as the twelfth

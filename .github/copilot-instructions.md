@@ -110,7 +110,9 @@ For long-term hygiene work see
 | Full per-format blackbox | `make test-blackbox-<fmt>` (need docker) |
 | Full blackbox sweep | `make test-blackbox` |
 | Update deps (patch only) | `make deps-update-patch` |
-| Pre-commit baseline | `make vet && make test` |
+| Static checks CI runs (fmt, tidy, verify, vet) | `make check` |
+| Known-vulnerability scan | `make vulncheck` |
+| Pre-commit baseline | `make check && make test` |
 
 `go test` without `-count=1` will use cached results; for "did I
 break anything?" runs use `-count=1`.
