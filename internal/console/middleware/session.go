@@ -23,7 +23,7 @@ type SessionConfig struct {
 }
 
 // NewSessionMiddleware wires gin-contrib/sessions on top of a cookie
-// store (no SQLite session table; see plans/web-console.md §5.4).
+// store (no SQLite session table; see plans/implemented/web-console.md §5.4).
 //
 // Keys must be the decoded-byte form (64 bytes auth, 32 bytes encryption);
 // the parent config loader handles hex decode before getting here. We

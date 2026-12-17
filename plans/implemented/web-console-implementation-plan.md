@@ -1,5 +1,11 @@
 # Web console — implementation plan
 
+**Status:** shipped; see the post-implementation notes at the top of
+[`web-console.md`](web-console.md). Moved to `implemented/` on
+2026-12-17.
+
+--- ORIGINAL PLAN BELOW ---
+
 **Status:** ready — companion to
 [plans/web-console.md](web-console.md) (the architecture plan).
 Read that first.
@@ -26,7 +32,7 @@ before the page-level work begins.
 The page conventions in §2–§13 assume five cross-cutting
 things are already true. They're not, in the current codebase.
 Each one touches code the
-[copilot-instructions.md](../.github/copilot-instructions.md)
+[copilot-instructions.md](../../.github/copilot-instructions.md)
 calls out as supply-chain-spine and deserving of human review.
 
 ### 0.1. `auth.Identity` authorization model needs an auth-source field
@@ -195,7 +201,7 @@ anonymous-readable for public tenants).
 ### 0.6. Audit vs logging semantics for console actors
 
 Logging (§3) and audit are different things.
-[docs/supply-chain.md](../docs/supply-chain.md) requires every
+[docs/supply-chain.md](../../docs/supply-chain.md) requires every
 state-changing admin action to produce an audit row, not just a
 log line.
 
@@ -1608,7 +1614,7 @@ exercises mode=proxy-header.
 
 ### 11.1. Test fixture must handle the macOS APFS SQLite-cleanup race
 
-Per [.github/copilot-instructions.md](../.github/copilot-instructions.md),
+Per [.github/copilot-instructions.md](../../.github/copilot-instructions.md),
 every grey-box fixture closes the DB and explicitly
 `os.RemoveAll`s the temp dir in `t.Cleanup`. The console
 `testutil.New` follows the existing pattern:

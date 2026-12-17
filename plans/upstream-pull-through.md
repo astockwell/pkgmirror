@@ -1,6 +1,22 @@
 # Upstream pull-through caching
 
-**Status:** ready for review and incremental implementation.
+**Status:** partially implemented (as of 2026-12-17).
+
+- **Shipped:** PRs A–G (schema v5, `internal/upstream/` foundation,
+  config, console upstream UI `5822259`, PyPI `2504bb6`, cooldown
+  `time_source` `d33112b`), then RubyGems (`ad8a7e6`, see
+  [`implemented/rubygems-pull-through.md`](implemented/rubygems-pull-through.md))
+  and Go (`6101315`). The commit labels "PR H" / "PR I" in history are
+  the integration-test harness and suite, not the H/I rows in §10.
+- **Still open:** pull-through for CRAN, Maven, npm, NuGet, Alpine,
+  Debian and RPM (§10 rows I and K–P); PR Q (private upstreams with
+  credentials); PR R (a separate plan for Container/OCI).
+- **Gaps in the shipped adapters:** `pull-through-gaps-{go,python,ruby}.md`.
+- **Affected by** [`feeds-replace-tenants.md`](feeds-replace-tenants.md):
+  per-tenant upstream config becomes per-feed, and PR Q is folded into
+  that plan's step 3.
+- Remaining work is tracked in the private gh-agenticy tracker
+  (label `astockwell:pkgmirror`).
 
 **Scope:** add JIT (just-in-time) pull-through caching to every package
 format pkgmirror serves today, so a `pip install`, `npm install`,
@@ -877,7 +893,7 @@ work. Listed here so reviewers don't ask:
 
 ## See also
 
-- [plans/web-console.md](web-console.md) — the architecture plan format this
+- [plans/implemented/web-console.md](implemented/web-console.md) — the architecture plan format this
   document mirrors.
 - [plans/supply-chain-security-brainstorm.md](supply-chain-security-brainstorm.md)
   — the original motivating doc for the policy engine that pull-through

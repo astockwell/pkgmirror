@@ -4,8 +4,8 @@
 // it from the binary at startup. When enabled it lives at /console/...
 // and serves its own static assets under /console/static/...
 //
-// See plans/web-console.md for architecture and
-// plans/web-console-implementation-plan.md for conventions. The auth
+// See plans/implemented/web-console.md for architecture and
+// plans/implemented/web-console-implementation-plan.md for conventions. The auth
 // model that powers the console (CredentialKind) lives in
 // internal/auth. The two console authenticators (password mode and
 // proxy-header mode) live in internal/console/middleware.
@@ -148,7 +148,7 @@ func (c *Console) Register(r *gin.Engine) error {
 	}
 
 	// Build the per-console middleware chain. Order matters and is
-	// documented in plans/web-console-implementation-plan.md §9.
+	// documented in plans/implemented/web-console-implementation-plan.md §9.
 	sess, err := middleware.NewSessionMiddleware(middleware.SessionConfig{
 		AuthKey: c.cfg.Session.AuthKey,
 		EncKey:  c.cfg.Session.EncKey,

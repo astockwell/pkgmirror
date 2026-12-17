@@ -1,6 +1,6 @@
 # RubyGems pull-through — remaining gaps
 
-Companion to [`rubygems-pull-through.md`](rubygems-pull-through.md). That
+Companion to [`rubygems-pull-through.md`](implemented/rubygems-pull-through.md). That
 plan documented what we built; this one documents what we DIDN'T build,
 so a future engineer (probably future-me) has a clear inventory before
 deciding whether to close any gap.
@@ -57,7 +57,7 @@ already loops over `info.Lines`; the match predicate just needs to
 compare `(v.Version, v.Platform)` against the parsed filename's
 (version, platform) tuple.
 
-**Documented?** Yes — [`rubygems-pull-through.md` §6](rubygems-pull-through.md#6-whats-intentionally-out-of-scope)
+**Documented?** Yes — [`rubygems-pull-through.md` §6](implemented/rubygems-pull-through.md#6-whats-intentionally-out-of-scope)
 explicitly defers. This is the most clearly-shaped follow-up.
 
 ---
@@ -111,7 +111,7 @@ clients that don't speak the compact index (older `gem` releases <
 **Effort:** L. Streaming Ruby Marshal decode + policy filter + re-encode
 + gzip. Not worth it for the audience.
 
-**Documented?** Yes — [`rubygems-pull-through.md` §6](rubygems-pull-through.md#6-whats-intentionally-out-of-scope)
+**Documented?** Yes — [`rubygems-pull-through.md` §6](implemented/rubygems-pull-through.md#6-whats-intentionally-out-of-scope)
 defers explicitly. Listed here for completeness.
 
 ---
@@ -180,7 +180,7 @@ was a misread. `gem install` is unaffected; bundler isn't.
 **Effort:** L for (a) or (b); **S for (c)** — just stream the upstream
 `/versions` response through.
 
-**Documented?** Yes in [`rubygems-pull-through.md` §6](rubygems-pull-through.md#6-whats-intentionally-out-of-scope)
+**Documented?** Yes in [`rubygems-pull-through.md` §6](implemented/rubygems-pull-through.md#6-whats-intentionally-out-of-scope)
 as "out of scope for v1" — but the implication for bundler usage
 wasn't called out. Listed here with the corrected severity.
 
@@ -204,7 +204,7 @@ without first having the gem.
 **Effort:** XS if we ever decide it's worth it (`fetchUpstreamGemspec`
 + one route wire). Probably never worth it.
 
-**Documented?** Yes — [`rubygems-pull-through.md` §3.3](rubygems-pull-through.md)
+**Documented?** Yes — [`rubygems-pull-through.md` §3.3](implemented/rubygems-pull-through.md)
 deliberately omits the wiring.
 
 ---

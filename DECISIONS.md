@@ -5,6 +5,26 @@ Each entry: date, decision, rationale, and (when relevant) what I'd revisit late
 
 ---
 
+## 2026-12-17 — Replace multi-tenancy with single-format feeds (planned)
+
+**Decision:** Remove tenants. An instance belongs to one organization,
+which creates any number of feeds; each feed serves exactly one format.
+Users, groups and tokens are org-level; feed groups sit between a feed
+and the org as a scope for policy, quarantine and grants. Mixed
+public/private feeds use an npm-style package ownership model. Full
+plan, phased work and the scoping Q&A:
+[plans/feeds-replace-tenants.md](plans/feeds-replace-tenants.md).
+
+**Why:** Most companies want many feeds (including several per format)
+under one administration, not isolated tenants. The project is
+pre-release with no deployments, so the schema is rewritten cleanly
+rather than migrated.
+
+**Revisit when:** hosting unrelated organizations (SaaS) becomes a
+goal; avoid design choices that would block adding an org level later.
+
+---
+
 ## 2026-05-28 — CRAN format (twelfth format landed)
 
 **Decision:** Implement Forgejo's CRAN registry as the twelfth

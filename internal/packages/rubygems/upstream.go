@@ -24,7 +24,7 @@
 // We deliberately do NOT proxy the legacy /specs.4.8.gz family
 // (full-registry indexes are tens of MB and change constantly) or
 // the global /versions file (would need its own bandersnatch-style
-// sync feature). See plans/rubygems-pull-through.md §2 + §6 for the
+// sync feature). See plans/implemented/rubygems-pull-through.md §2 + §6 for the
 // scope rationale.
 //
 // v1 limitation: ruby-platform gems only on cold miss. The filename
@@ -33,7 +33,7 @@
 // parsing the second case is ambiguous without first calling /info.
 // Cold requests for platform-tagged filenames 404 with a clear
 // message; users can `gem push` them manually. Follow-up:
-// plans/rubygems-pull-through.md §8.
+// plans/implemented/rubygems-pull-through.md §8.
 package rubygems
 
 import (

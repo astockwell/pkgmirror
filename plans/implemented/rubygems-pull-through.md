@@ -1,15 +1,33 @@
 # RubyGems JIT pull-through
 
+**Status:** shipped 2026-05-31 (`ad8a7e6`), with a real-network canary
+against rubygems.org (`9ea76fa`). Moved to `implemented/` on 2026-12-17;
+the "drafted; not started" status line in the original plan below is
+out of date.
+
+Post-implementation notes
+-------------------------
+
+- Remaining gaps live in
+  [`pull-through-gaps-ruby.md`](../pull-through-gaps-ruby.md). The most
+  important, F4 (`/versions` served from local rows only, which breaks
+  `bundle install` against an empty mirror), is the most likely cause
+  of the weekly canary failures since 2026-06-07.
+- The open gaps are tracked in the private gh-agenticy tracker
+  (label `astockwell:pkgmirror`).
+
+--- ORIGINAL PLAN BELOW ---
+
 Implementation plan to add upstream pull-through for the `rubygems`
 format, matching the architecture established for `pypi` and `go`.
 
 **Status:** drafted; not started.
 **Companion docs:**
-- [adding-jit-pull-through.md](../docs/adding-jit-pull-through.md) — the
+- [adding-jit-pull-through.md](../../docs/adding-jit-pull-through.md) — the
   generic playbook this plan follows
-- [upstream-pull-through.md](upstream-pull-through.md) — global
+- [upstream-pull-through.md](../upstream-pull-through.md) — global
   architecture + threat model + per-format hazards (rubygems = §9.7)
-- [implemented/created-via-package-ownership.md](implemented/created-via-package-ownership.md) —
+- [implemented/created-via-package-ownership.md](created-via-package-ownership.md) —
   the `CreatedVia` contract that pull-through ingest must satisfy
 
 ---
@@ -17,7 +35,7 @@ format, matching the architecture established for `pypi` and `go`.
 ## 1. What's there today
 
 The rubygems registry handler already ships the upload + serve side
-of the format. From [internal/packages/rubygems/handler.go](../internal/packages/rubygems/handler.go):
+of the format. From [internal/packages/rubygems/handler.go](../../internal/packages/rubygems/handler.go):
 
 | Endpoint | Status | What it does |
 | --- | --- | --- |
@@ -32,7 +50,7 @@ of the format. From [internal/packages/rubygems/handler.go](../internal/packages
 | `DELETE /api/v1/gems/yank` | shipped | `gem yank` (quarantines version) |
 
 The defaults entry at
-[internal/upstream/defaults.go:50](../internal/upstream/defaults.go#L50)
+[internal/upstream/defaults.go:50](../../internal/upstream/defaults.go#L50)
 already has the format pre-wired but with `PullThroughSupported: false`:
 
 ```go
@@ -48,12 +66,12 @@ Two read-path bugs in the current handler that this PR must also fix
 `time_source=upstream_publish` won't gate cached-from-upstream versions
 correctly — same class of bug we just fixed for Go in commit `f3af13a`):
 
-1. `subjectFor` ([rubygems/handler.go:678](../internal/packages/rubygems/handler.go#L678))
+1. `subjectFor` ([rubygems/handler.go:678](../../internal/packages/rubygems/handler.go#L678))
    does NOT surface `models.Version.UpstreamPublishedUnix` into
    `Subject.Attrs["upstream_published_unix"]`. Once pull-through is on
    and we start stamping the column on ingest, this needs to plumb
    through. Trivially copy the PyPI/Go fix.
-2. `filterReadable` ([rubygems/handler.go:735](../internal/packages/rubygems/handler.go#L735))
+2. `filterReadable` ([rubygems/handler.go:735](../../internal/packages/rubygems/handler.go#L735))
    uses the same `subjectFor`, so it inherits the same bug.
 
 ---
@@ -62,7 +80,7 @@ correctly — same class of bug we just fixed for Go in commit `f3af13a`):
 
 RubyGems.org publishes both the legacy Marshal-encoded format AND the
 modern compact-index format on the same origin. Per
-[upstream-pull-through.md §9.7](upstream-pull-through.md), the spec
+[upstream-pull-through.md §9.7](../upstream-pull-through.md), the spec
 shape we care about for pull-through is the **compact index** — that's
 what every modern bundler uses, and it gives us a clean per-package
 miss path. The legacy `.gz` specs are full-registry indexes; we will
@@ -105,11 +123,11 @@ miss path. The legacy `.gz` specs are full-registry indexes; we will
 
 ## 3. Pieces this PR adds
 
-Following the playbook in [adding-jit-pull-through.md](../docs/adding-jit-pull-through.md):
+Following the playbook in [adding-jit-pull-through.md](../../docs/adding-jit-pull-through.md):
 
 ### 3.1 Defaults flip
 
-[internal/upstream/defaults.go](../internal/upstream/defaults.go) — change
+[internal/upstream/defaults.go](../../internal/upstream/defaults.go) — change
 `PullThroughSupported: false` → `true` for `rubygems`. No host list
 change needed (`rubygems.org` + `index.rubygems.org` already there).
 
@@ -165,13 +183,13 @@ Small targeted changes — **no rewrite**:
 
 ### 3.4 Server wiring
 
-[internal/server/server.go:96](../internal/server/server.go#L96) —
+[internal/server/server.go:96](../../internal/server/server.go#L96) —
 add `.WithUpstream(d.Upstream)` between `NewHandler(...)` and
 `.Register(...)`. One line.
 
 ### 3.5 README update
 
-[README.md:39](../README.md#L39) — flip the rubygems row's JIT
+[README.md:39](../../README.md#L39) — flip the rubygems row's JIT
 pull-through column from `planned` → `shipped`. Update the Notes
 column to mention compact-index proxy + Warehouse-style two-hop
 for publish times.
@@ -260,14 +278,14 @@ counts as honest.
 
 ## 5. The non-negotiables, applied to RubyGems
 
-From [adding-jit-pull-through.md "Non-negotiable behaviors"](../docs/adding-jit-pull-through.md#non-negotiable-behaviors):
+From [adding-jit-pull-through.md "Non-negotiable behaviors"](../../docs/adding-jit-pull-through.md#non-negotiable-behaviors):
 
 | Rule | RubyGems realization |
 | --- | --- |
 | Policy runs BEFORE blob fetch | `servePullThroughGem` fetches upstream `/info/<n>` + `/api/v1/gems/<n>.json` (cheap; both metadata-cached) to get the SHA + publish time, then evaluates `ActionIngest`. Only on Allow do we touch `/gems/<filename>.gem`. |
 | Policy runs AFTER ingest too | Post-`CreatePackageOrAddFileToExisting`, re-evaluate `ActionRead`. On `IsBlocked()` (quarantine action), persisted blob stays for admin promotion; inflight client gets 403. |
 | Cold-path index filter | `servePullThroughInfo` MUST filter the parsed compact-index lines through `filterUpstreamVersions` using the `/api/v1/gems/<n>.json` publish-time map. Without this, a fresh version sneaks into the compact index, Bundler resolves it, then 403s on the gem download. |
-| `CreatedVia` set on ingest | `pullThroughIngest` passes `CreatedVia: models.CreatedViaPullThrough` to `pkgsvc.CreationInfo`. Upload path's existing `gem push` handler (line 526-ish) must be updated to pass `models.CreatedViaUploaded` and to 409 when the existing package has `CreatedVia=pull_through`. This is the insider-shadow defense — see [implemented/created-via-package-ownership.md](implemented/created-via-package-ownership.md). |
+| `CreatedVia` set on ingest | `pullThroughIngest` passes `CreatedVia: models.CreatedViaPullThrough` to `pkgsvc.CreationInfo`. Upload path's existing `gem push` handler (line 526-ish) must be updated to pass `models.CreatedViaUploaded` and to 409 when the existing package has `CreatedVia=pull_through`. This is the insider-shadow defense — see [implemented/created-via-package-ownership.md](created-via-package-ownership.md). |
 | `mapUpstreamErr` | Copy verbatim from PyPI. RubyGems.org occasionally serves 451 for restricted gems; map that to 404 (we don't proxy restricted gems). |
 | No silent egress | `h.Engine` is the audit-wrapped engine in production. Every `Engine.Evaluate` call already audits. No extra wiring needed. |
 | Hash mismatch handling | The compact-index `/info/<n>` lines include a `checksum:<sha256>` extras field. After `fetchUpstreamGem` returns bytes, compute SHA256 and compare. On mismatch: abort, 502, log + audit, no DB row, no blob persisted. **Critical**: the SHA256 in the line is over the `.gem` file as-served by `index.rubygems.org/gems/<file>`, which is what we fetch — there's no "rebuild during transit" caveat here unlike PyPI wheels. |
@@ -306,7 +324,7 @@ completeness" and accidentally invent a footgun:
 
 ## 7. Effort estimate
 
-Per [adding-jit-pull-through.md "Estimating effort"](../docs/adding-jit-pull-through.md#estimating-effort):
+Per [adding-jit-pull-through.md "Estimating effort"](../../docs/adding-jit-pull-through.md#estimating-effort):
 
 RubyGems falls in the **Medium** bucket (~5–7 hours):
 
