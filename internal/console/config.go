@@ -10,7 +10,7 @@ import (
 
 // Config captures every PKGMIRROR_CONSOLE_* environment variable plus
 // the keys consumed by the session + CSRF middleware. See
-// plans/web-console-implementation-plan.md §8 for the full table.
+// plans/implemented/web-console-implementation-plan.md §8 for the full table.
 type Config struct {
 	// Enabled wires/strips the /console route group. Set to false to
 	// run the server without the console at all.

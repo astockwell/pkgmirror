@@ -1,5 +1,34 @@
 # Plan: Web console for pkgmirror
 
+**Status:** shipped 2026-05-29 / 2026-05-30 as the PR sequence in
+[`web-console-implementation-plan.md`](web-console-implementation-plan.md):
+PRs 0a–2c (auth `CredentialKind`, route-scoped middleware, schema v4,
+password + proxy-header auth; commits older than the recent history),
+PR 3 dashboard (`47ffa9a`), PR 4 tenants (`2502b30`), PR 5 packages +
+quarantine (`489a891`), PR 6 audit + CSV export (`97b403c`), PR 7 rules
+editor (`3828585`), PR 8 tokens + profile (`5860b76`), middleware chain
+tests (`e119c1f`). Moved to `implemented/` on 2026-12-17.
+
+Post-implementation notes
+-------------------------
+
+- **Deferred and still open:** rules dry-run preview (deferred in
+  PR 7). Raw package/version delete, deferred in PR 5, shipped later
+  (`bb770b8`).
+- **§11 v2 list:** audit export shipped in PR 6. Still open: OIDC login,
+  read-only browsing for non-admins, WebAuthn/passkeys, bulk
+  operations, a production deployment plan, scoped HTMX, more UI
+  components, a search palette.
+- **Superseded in part:** the tenant pages and per-tenant membership
+  model are replaced by
+  [`feeds-replace-tenants.md`](../feeds-replace-tenants.md), which also
+  covers read-only browsing through per-feed grants and puts SSO/OIDC
+  on the roadmap.
+- Follow-ups are tracked in the private gh-agenticy tracker
+  (label `astockwell:pkgmirror`).
+
+--- ORIGINAL PLAN BELOW ---
+
 **Status:** ready — all open questions resolved. The remaining
 work is implementation per the recipe in §9.
 
@@ -7,7 +36,7 @@ work is implementation per the recipe in §9.
 not yet reviewed.
 
 **Adjacent docs:** the supply-chain policy engine
-([docs/supply-chain.md](../docs/supply-chain.md)) and the existing
+([docs/supply-chain.md](../../docs/supply-chain.md)) and the existing
 `/admin` REST endpoints define most of what the console will need to
 expose; this plan is about the *delivery shape*, not what data the
 console shows.
@@ -38,7 +67,7 @@ A browser-driven administrative console for pkgmirror operators:
 - User settings (own profile, own tokens)
 
 Excludes: end-user package install instructions — those stay in
-[README.md](../README.md). The console is for **operators** of a
+[README.md](../../README.md). The console is for **operators** of a
 pkgmirror deployment, not consumers of the registries.
 
 ---
@@ -432,7 +461,7 @@ override:
 
 ## 5. Auth is the genuinely-new piece
 
-Today's [internal/auth/](../internal/auth/) is PAT-only (Bearer
+Today's [internal/auth/](../../internal/auth/) is PAT-only (Bearer
 / Basic / `X-NuGet-ApiKey` fallthrough). Right model for CLI
 clients, **wrong model for a browser console** — operators
 shouldn't type `pkm_*` tokens into HTML forms.
@@ -1031,6 +1060,6 @@ Items intentionally deferred from the MVP:
 - DECISIONS.md entry capturing all seven §10 decisions + the
   auth tri-mode + the schema migration + the Tailwind + the
   page-package convention
-- [docs/auth.md](../docs/auth.md) updated to document the
+- [docs/auth.md](../../docs/auth.md) updated to document the
   three middleware chains (Registry / Admin API / Console) and
   the two console-side auth modes

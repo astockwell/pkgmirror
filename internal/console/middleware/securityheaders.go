@@ -8,7 +8,7 @@ import (
 
 // SecurityHeaders adds baseline browser security headers to every console
 // response. Non-negotiable for an admin UI; pairs deliberately with the
-// no-inline-scripts decision in plans/web-console-implementation-plan.md
+// no-inline-scripts decision in plans/implemented/web-console-implementation-plan.md
 // (the CSP forbids inline scripts, which is exactly why per-page external
 // JS via BaseData.ScriptURLs is the right pattern).
 //

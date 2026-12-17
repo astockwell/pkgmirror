@@ -10,7 +10,7 @@ import (
 )
 
 // AccessLog emits one Info-level slog line per request. Fields match
-// the convention in plans/web-console-implementation-plan.md §3.2 so
+// the convention in plans/implemented/web-console-implementation-plan.md §3.2 so
 // log search has stable key names across packages.
 //
 // Sensitive headers (Authorization, Cookie, the configured proxy auth
